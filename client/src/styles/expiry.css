@@ -1,0 +1,182 @@
+
+.expiry-page {
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  color: #20382d;
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.page-header p,
+.expiry-toolbar p {
+  color: #829087;
+  font-size: 14px;
+}
+
+.refresh-btn {
+  background: #16845b;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.expiry-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.expiry-stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.04);
+  border: 1px solid #edf1ee;
+}
+
+.expiry-stat-card span {
+  color: #829087;
+  font-size: 14px;
+}
+
+.expiry-stat-card h2 {
+  color: #20382d;
+  font-size: 28px;
+  margin-top: 12px;
+}
+
+.expired-card {
+  border-left: 4px solid #dc5555;
+}
+
+.expiring-card {
+  border-left: 4px solid #e9a23b;
+}
+
+.safe-card {
+  border-left: 4px solid #16845b;
+}
+
+.expiry-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.expiry-toolbar h2 {
+  color: #20382d;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.expiry-toolbar select {
+  padding: 10px 14px;
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: #34483d;
+}
+
+.expiry-table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #edf1ee;
+}
+
+.expiry-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.expiry-table th,
+.expiry-table td {
+  padding: 16px 18px;
+  text-align: left;
+  border-bottom: 1px solid #edf1ee;
+  font-size: 14px;
+}
+
+.expiry-table th {
+  color: #718078;
+  background: #f8faf9;
+  font-weight: 600;
+}
+
+.expiry-table td {
+  color: #52645a;
+}
+
+.expiry-table .medicine-name {
+  color: #20382d;
+  font-weight: 600;
+}
+
+.expiry-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.expiry-status.expired {
+  background: #fff0f0;
+  color: #d13e3e;
+}
+
+.expiry-status.expiring {
+  background: #fff6e7;
+  color: #c27b16;
+}
+
+.expiry-status.safe {
+  background: #eaf7ef;
+  color: #16845b;
+}
+
+.empty-expiry {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #829087 !important;
+}
+
+@media (max-width: 900px) {
+  .expiry-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .expiry-page {
+    padding: 16px;
+  }
+
+  .page-header,
+  .expiry-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .expiry-stats {
+    grid-template-columns: 1fr;
+  }
+}

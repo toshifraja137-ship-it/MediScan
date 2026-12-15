@@ -1,0 +1,42 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 89 61"
+     width="89"
+     height="61">
+
+  <!-- Outer rounded rectangle -->
+  <rect
+    x="8"
+    y="5"
+    width="73"
+    height="51"
+    rx="7"
+    fill="#ffffff"
+    stroke="#6b9f96"
+    stroke-width="1.8"
+  />
+
+  <!-- Left horizontal lines -->
+  <g stroke="#dce8e5" stroke-width="2" stroke-linecap="round">
+    <path d="M20 25 H29"/>
+    <path d="M20 35 H29"/>
+    <path d="M20 45 H29"/>
+  </g>
+
+  <!-- Circular symbol -->
+  <circle
+    cx="45"
+    cy="29"
+    r="15"
+    fill="none"
+    stroke="#168f80"
+    stroke-width="1.8"
+  />
+
+  <!-- Geometric medical symbol -->
+  <path
+    d="M40 13 H51 V25 H45 V37 H30 V25 H40 Z"
+    fill="#087f70"
+  />
+
+</svg>

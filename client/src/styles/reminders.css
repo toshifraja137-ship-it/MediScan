@@ -1,0 +1,171 @@
+.reminders-page {
+  width: 100%;
+}
+
+.reminders-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.add-reminder-btn {
+  background: #16845b;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.add-reminder-btn:hover {
+  background: #116c49;
+}
+
+.reminders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.reminder-card {
+  background: #ffffff;
+  border: 1px solid #e5eee9;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: 0.2s;
+}
+
+.reminder-card.inactive {
+  opacity: 0.65;
+  background: #fafcfb;
+}
+
+.reminder-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.reminder-medicine-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #26352d;
+  margin-bottom: 4px;
+}
+
+.reminder-title {
+  font-size: 13px;
+  color: #65736a;
+}
+
+.reminder-status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.reminder-status-badge.active {
+  background: #e8f5ee;
+  color: #16845b;
+}
+
+.reminder-status-badge.inactive {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.reminder-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.reminder-detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.reminder-detail-label {
+  color: #89968e;
+}
+
+.reminder-detail-value {
+  color: #26352d;
+  font-weight: 600;
+  text-align: right;
+}
+
+.reminder-notes {
+  font-size: 13px;
+  color: #65736a;
+  background: #f8faf9;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+
+.reminder-card-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 15px;
+  border-top: 1px solid #edf1ee;
+}
+
+.reminder-action-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+.toggle-btn {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.toggle-btn.active {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.edit-btn {
+  background: #e8f5ee;
+  color: #16845b;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn {
+  background: #fff0f0;
+  color: #c03939;
+}
+
+@media (max-width: 650px) {
+  .reminders-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reminders-grid {
+    grid-template-columns: 1fr;
+  }
+}

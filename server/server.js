@@ -1,0 +1,48 @@
+const express = require("express");
+const cookieParser = require("cookie-parser");
+const cors = require("cors");
+require("dotenv").config();
+
+const connectDB = require("./config/db");
+const medicineRoutes = require("./routes/medicineRoutes");
+const reminderRoutes = require("./routes/reminderRoutes");
+const ocrRoutes = require("./routes/ocrRoutes");
+
+const app = express();
+app.use(cookieParser());
+
+//Routes
+const authRoutes = require("./routes/authRoutes");
+
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "http://localhost:5174"],
+    credentials: true,
+  }),
+);
+app.use(express.json());
+
+//authentication routes
+app.use("/api/auth", authRoutes);
+app.use("/api/medicines", medicineRoutes);
+app.use("/api/ocr", ocrRoutes);
+app.use("/api/reminders", reminderRoutes);
+
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Welcome to MediScan API",
+  });
+});
+
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(`MediScan server running on port ${PORT}`);
+  });
+};
+
+startServer();
