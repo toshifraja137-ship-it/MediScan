@@ -19,6 +19,7 @@ const allowedOrigins = [
   "http://localhost:5174",
   "https://medi-scan-jtxp.vercel.app",
   "https://medi-scan-indol-nu.vercel.app",
+  "https://mediscan-rust.vercel.app",
 ];
 
 app.use(
