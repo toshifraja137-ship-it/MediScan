@@ -16,10 +16,15 @@ const authRoutes = require("./routes/authRoutes");
 
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:5174"],
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5174",
+      "https://medi-scan-indol-nu.vercel.app",
+    ],
     credentials: true,
   }),
 );
+
 app.use(express.json());
 
 //authentication routes
