@@ -14,14 +14,19 @@ app.use(cookieParser());
 //Routes
 const authRoutes = require("./routes/authRoutes");
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "https://medi-scan-indol-nu.vercel.app",
+  "https://medi-scan-jtxp.vercel.app",
+];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:5174",
-      "https://medi-scan-indol-nu.vercel.app",
-    ],
+    origin: allowedOrigins,
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 
