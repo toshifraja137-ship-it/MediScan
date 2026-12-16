@@ -17,8 +17,8 @@ const authRoutes = require("./routes/authRoutes");
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
-  "https://medi-scan-indol-nu.vercel.app",
   "https://medi-scan-jtxp.vercel.app",
+  "https://medi-scan-indol-nu.vercel.app",
 ];
 
 app.use(
