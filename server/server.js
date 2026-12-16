@@ -14,6 +14,13 @@ app.use(cookieParser());
 //Routes
 const authRoutes = require("./routes/authRoutes");
 
+// CORS configuration - dynamically allow Vercel preview URLs
+const isVercelPreview = (origin) =>
+  origin &&
+  (origin.startsWith("https://mediscan") ||
+    origin.startsWith("https://www.mediscan")) &&
+  origin.endsWith(".vercel.app");
+
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
@@ -24,7 +31,13 @@ const allowedOrigins = [
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin) || isVercelPreview(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],

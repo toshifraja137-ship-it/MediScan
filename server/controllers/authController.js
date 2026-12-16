@@ -150,10 +150,11 @@ const loginUser = async (req, res) => {
     );
 
     // 6. Store token in HttpOnly cookie
+    // For cross-site auth (Vercel frontend -> Render backend), use sameSite: "none" and secure: true
     res.cookie("token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: "none",
       maxAge: 24 * 60 * 60 * 1000,
     });
 
@@ -204,7 +205,7 @@ const logoutUser = (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "none",
   });
 
   return res.status(200).json({
